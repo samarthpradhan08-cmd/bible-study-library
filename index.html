@@ -2,177 +2,623 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bible Study Library</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<title>Bible Study & Apologetics Library</title>
 
-    body {
-      margin: 0;
-      font-family: Georgia, serif;
-      background: #f8f6f0;
-      color: #292820;
-    }
+<meta name="description" content="An evangelical Christian educational library for studying Scripture, theology, apologetics, philosophy and church history.">
 
-    header {
-      background: #263b32;
-      color: white;
-      padding: 25px 8%;
-      text-align: center;
-    }
+<style>
+:root {
+  --green: #203b30;
+  --dark: #172b23;
+  --gold: #b99a5b;
+  --cream: #f7f4eb;
+  --white: #ffffff;
+  --text: #292e29;
+  --muted: #6b706a;
+}
 
-    header h1 {
-      margin: 0;
-      font-size: 32px;
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    nav {
-      background: #1d2e27;
-      padding: 14px;
-      text-align: center;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 0 15px;
-    }
+body {
+  font-family: Georgia, serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
 
-    main {
-      max-width: 900px;
-      margin: 40px auto;
-      padding: 20px;
-    }
+/* HEADER */
 
-    .welcome {
-      text-align: center;
-      margin-bottom: 40px;
-    }
+header {
+  background: var(--green);
+  color: white;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
 
-    .welcome h2 {
-      font-size: 30px;
-    }
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+}
 
-    .card {
-      background: white;
-      padding: 25px;
-      margin: 20px 0;
-      border-radius: 12px;
-      box-shadow: 0 3px 12px #00000010;
-    }
+.logo span {
+  color: #d5bd87;
+}
 
-    input, textarea {
-      width: 100%;
-      padding: 12px;
-      margin: 10px 0;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      font-size: 16px;
-    }
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
 
-    button {
-      background: #344f3e;
-      color: white;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
 
-    button:hover {
-      background: #496b51;
-    }
+nav a:hover {
+  color: #d5bd87;
+}
 
-    footer {
-      text-align: center;
-      background: #263b32;
-      color: white;
-      padding: 20px;
-      margin-top: 50px;
-    }
-  </style>
+/* HERO */
+
+.hero {
+  background:
+    linear-gradient(90deg, rgba(23,43,35,.96), rgba(32,59,48,.85)),
+    url("https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1800&q=85");
+
+  background-size: cover;
+  background-position: center;
+  color: white;
+  text-align: center;
+  padding: 105px 20px;
+}
+
+.hero .eyebrow {
+  color: #ddc58f;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5vw, 55px);
+  max-width: 850px;
+  margin: auto;
+  line-height: 1.2;
+}
+
+.hero p {
+  max-width: 680px;
+  margin: 22px auto;
+  font-size: 18px;
+  color: #e5e8e2;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 13px 27px;
+  background: var(--gold);
+  color: #172b23;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.hero-button:hover {
+  background: #d6bd84;
+}
+
+/* INTRODUCTION */
+
+.intro {
+  max-width: 900px;
+  margin: 65px auto;
+  padding: 0 25px;
+  text-align: center;
+}
+
+.section-label {
+  color: #967943;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.intro h2,
+.section-heading h2 {
+  font-size: 32px;
+  color: var(--green);
+  margin: 12px 0;
+}
+
+.intro p {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+/* DEPARTMENTS */
+
+.departments {
+  padding: 65px 7%;
+  background: #eeece3;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.search-box {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  padding: 14px;
+  margin: 0 auto 35px;
+  border: 1px solid #d4d0c4;
+  border-radius: 5px;
+  font-size: 15px;
+  background: white;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  padding: 27px 23px;
+  border-radius: 7px;
+  border-bottom: 3px solid var(--gold);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #00000012;
+}
+
+.card .number {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.card h3 {
+  color: var(--green);
+  margin: 10px 0;
+  font-size: 20px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.card a {
+  color: #8c703d;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
+
+.no-results {
+  display: none;
+  text-align: center;
+  color: var(--muted);
+  grid-column: 1 / -1;
+}
+
+/* MISSION */
+
+.mission {
+  background: var(--green);
+  color: white;
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.mission h2 {
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+.mission p {
+  max-width: 760px;
+  margin: auto;
+  color: #e0e6df;
+  font-size: 17px;
+}
+
+.verse {
+  color: #dfc58c;
+  margin-top: 25px;
+  font-style: italic;
+}
+
+/* LEARNING LEVELS */
+
+.levels {
+  padding: 70px 7%;
+}
+
+.level-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  max-width: 950px;
+  margin: auto;
+}
+
+.level {
+  padding: 30px;
+  background: white;
+  border-radius: 7px;
+  border-left: 4px solid var(--gold);
+}
+
+.level h3 {
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.level p {
+  color: var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+footer p {
+  color: #c5cec6;
+  font-size: 14px;
+  margin: 6px;
+}
+
+footer a {
+  color: #dfc58c;
+  text-decoration: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .hero {
+    padding: 75px 20px;
+  }
+
+  .grid,
+  .level-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .departments,
+  .levels {
+    padding: 50px 6%;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>✝ Bible Study Library</h1>
-    <p>Growing in the knowledge of God's Word</p>
-  </header>
+<!-- HEADER -->
+
+<header>
+  <div class="logo">
+    ✝ <span>Bible Study</span> & Apologetics Library
+  </div>
 
   <nav>
     <a href="#home">Home</a>
-    <a href="#scripture">Scripture</a>
-    <a href="#notes">My Notes</a>
+    <a href="#departments">Departments</a>
+    <a href="#learning">Learning</a>
+    <a href="#mission">Our Mission</a>
   </nav>
+</header>
 
-  <main>
+<!-- HERO -->
 
-    <section class="welcome" id="home">
-      <h2>Welcome to Bible Study Library</h2>
+<section class="hero" id="home">
+
+  <div class="eyebrow">An Evangelical Christian Learning Resource</div>
+
+  <h1>Know the Word. Understand the Faith. Defend the Truth.</h1>
+
+  <p>
+    Explore the Scriptures, discover Christian theology,
+    examine historical evidence, and develop the knowledge
+    to explain and defend the Christian faith.
+  </p>
+
+  <a href="#departments" class="hero-button">
+    Explore the Library →
+  </a>
+
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="intro">
+
+  <div class="section-label">Welcome to the Library</div>
+
+  <h2>Faith Seeks Understanding</h2>
+
+  <p>
+    Christian faith is not an invitation to abandon reason
+    or intellectual inquiry. It invites us to study Scripture,
+    examine evidence, understand Christian doctrine, and
+    grow in wisdom and spiritual maturity.
+  </p>
+
+</section>
+
+<!-- DEPARTMENTS -->
+
+<section class="departments" id="departments">
+
+  <div class="section-heading">
+    <div class="section-label">Explore and Learn</div>
+    <h2>Our Departments</h2>
+    <p>Discover the foundations of Christian faith and knowledge.</p>
+  </div>
+
+  <input
+    type="search"
+    id="searchInput"
+    class="search-box"
+    placeholder="Search departments..."
+    aria-label="Search departments"
+  >
+
+  <div class="grid" id="departmentGrid">
+
+    <article class="card">
+      <div class="number">01 / SCRIPTURE</div>
+      <h3>Scripture Library</h3>
       <p>
-        A place to explore Scripture, study theology,
-        and grow in biblical understanding.
+        Explore the 66 books of the Bible, historical backgrounds,
+        chapter studies, biblical themes and cross-references.
       </p>
-    </section>
+      <a href="#scripture-info">Explore Scripture →</a>
+    </article>
 
-    <section class="card" id="scripture">
-      <h2>Scripture Study</h2>
-      <p>Explore these Bible references:</p>
-
-      <ul>
-        <li>Psalm 23:1 — The Lord is my shepherd.</li>
-        <li>John 1:1 — The Word was in the beginning.</li>
-        <li>Romans 8:1 — No condemnation in Christ.</li>
-        <li>Ephesians 2:8 — Salvation by grace through faith.</li>
-      </ul>
-
+    <article class="card">
+      <div class="number">02 / APOLOGETICS</div>
+      <h3>Christian Apologetics</h3>
       <p>
-        Use these references as starting points
-        for your personal Bible study.
+        Examine arguments for God's existence, the resurrection,
+        biblical reliability and responses to objections.
       </p>
-    </section>
+      <a href="#apologetics-info">Explore Apologetics →</a>
+    </article>
 
-    <section class="card" id="notes">
-      <h2>My Bible Study Notes</h2>
-      <p>Write your personal study observations below.</p>
+    <article class="card">
+      <div class="number">03 / DOCTRINE</div>
+      <h3>Systematic Theology</h3>
+      <p>
+        Study the Trinity, Christology, salvation, the Holy Spirit,
+        the Church and other essential Christian doctrines.
+      </p>
+      <a href="#theology-info">Explore Theology →</a>
+    </article>
 
-      <textarea
-        id="notesInput"
-        rows="7"
-        placeholder="Write your Bible study notes here..."
-      ></textarea>
+    <article class="card">
+      <div class="number">04 / REASON</div>
+      <h3>Philosophy & Ethics</h3>
+      <p>
+        Explore faith and reason, morality, human dignity,
+        free will, suffering and the Christian worldview.
+      </p>
+      <a href="#philosophy-info">Explore Philosophy →</a>
+    </article>
 
-      <button onclick="saveNotes()">Save Notes</button>
+    <article class="card">
+      <div class="number">05 / HISTORY</div>
+      <h3>Church History</h3>
+      <p>
+        Discover early Christianity, the Church Fathers,
+        historical councils, the Reformation and evangelical history.
+      </p>
+      <a href="#history-info">Explore History →</a>
+    </article>
 
-      <p id="message"></p>
-    </section>
+    <article class="card">
+      <div class="number">06 / QUESTIONS</div>
+      <h3>Difficult Questions</h3>
+      <p>
+        Examine challenging questions about suffering,
+        biblical reliability, religious pluralism and Christianity.
+      </p>
+      <a href="#questions-info">Explore Questions →</a>
+    </article>
 
-  </main>
+    <article class="card">
+      <div class="number">07 / MINISTRY</div>
+      <h3>Ministry & Discipleship</h3>
+      <p>
+        Develop knowledge in preaching, teaching, evangelism,
+        pastoral ministry and Christian living.
+      </p>
+      <a href="#ministry-info">Explore Ministry →</a>
+    </article>
 
-  <footer>
-    <p>Bible Study Library © 2026</p>
-    <p>Study the Scriptures. Grow in faith.</p>
-  </footer>
+    <article class="card">
+      <div class="number">08 / RESEARCH</div>
+      <h3>Academic Resources</h3>
+      <p>
+        Discover recommended books, theological dictionaries,
+        scholarly articles and research materials.
+      </p>
+      <a href="#academic-info">Explore Resources →</a>
+    </article>
 
-  <script>
-    const notesInput = document.getElementById("notesInput");
+    <p class="no-results" id="noResults">
+      No matching departments found.
+    </p>
 
-    // Load previously saved notes
-    notesInput.value = localStorage.getItem("bibleNotes") || "";
+  </div>
+</section>
 
-    // Save notes in this browser
-    function saveNotes() {
-      localStorage.setItem("bibleNotes", notesInput.value);
+<!-- MISSION -->
 
-      document.getElementById("message").textContent =
-        "Your notes have been saved!";
+<section class="mission" id="mission">
+
+  <h2>Our Mission</h2>
+
+  <p>
+    To help Christians understand the Holy Scriptures,
+    develop a sound theological foundation, engage
+    thoughtfully with philosophical and historical questions,
+    and defend the Christian faith with knowledge,
+    humility, and intellectual integrity.
+  </p>
+
+  <div class="verse">
+    "Always be ready to give an answer..."
+    <br>— 1 Peter 3:15
+  </div>
+
+</section>
+
+<!-- LEARNING LEVELS -->
+
+<section class="levels" id="learning">
+
+  <div class="section-heading">
+    <div class="section-label">Education for Everyone</div>
+    <h2>Learn at Your Level</h2>
+    <p>From foundational Christian knowledge to advanced theological study.</p>
+  </div>
+
+  <div class="level-grid">
+
+    <div class="level">
+      <h3>Foundational Studies</h3>
+      <p>
+        For new Christians and individual Bible students.
+        Learn biblical basics, important doctrines,
+        Scripture references and practical applications.
+      </p>
+    </div>
+
+    <div class="level">
+      <h3>Advanced Studies</h3>
+      <p>
+        For theology students, pastors and researchers.
+        Explore biblical exegesis, historical theology,
+        philosophical arguments and academic research.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <h3>Bible Study & Apologetics Library</h3>
+
+  <p>Knowing the Scriptures. Understanding the Faith. Defending the Truth.</p>
+
+  <p>Study the Word. Grow in Knowledge. Live for Christ.</p>
+
+  <p>
+    <a href="#home">Back to top ↑</a>
+  </p>
+
+  <p>© 2026 Bible Study & Apologetics Library</p>
+
+  <p>Open-source educational project.</p>
+
+</footer>
+
+<!-- SEARCH FUNCTION -->
+
+<script>
+const searchInput = document.getElementById("searchInput");
+const cards = document.querySelectorAll(".card");
+const noResults = document.getElementById("noResults");
+
+searchInput.addEventListener("input", function() {
+
+  const searchTerm = this.value.toLowerCase();
+  let visibleCount = 0;
+
+  cards.forEach(function(card) {
+
+    const content = card.textContent.toLowerCase();
+    const matches = content.includes(searchTerm);
+
+    card.style.display = matches ? "block" : "none";
+
+    if (matches) {
+      visibleCount++;
     }
-  </script>
+
+  });
+
+  noResults.style.display =
+    visibleCount === 0 ? "block" : "none";
+
+});
+</script>
 
 </body>
 </html>
+
